@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buddy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="logo">Buddy</span>
+        <button class="icon-button" id="collapse-btn" title="サイドバーを折りたたむ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+      <div class="mode-tabs">
+        <button class="mode-tab" data-mode="work">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Work
+        </button>
+        <button class="mode-tab" data-mode="code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+        </button>
+      </div>
+      <button class="new-chat" id="new-chat">＋ 新しいチャット</button>
+      <nav class="side-nav">
+        <button class="side-nav-item active" id="nav-chats">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Chats
+        </button>
+        <button class="side-nav-item" id="nav-files">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Files
+        </button>
+      </nav>
+      <div class="chat-list" id="chat-list"></div>
+      <div class="sidebar-footer">
+        <button class="side-nav-item" id="open-plan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          プラン管理
+        </button>
+        <button class="side-nav-item" id="open-settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          設定
+        </button>
+      </div>
+    </aside>
+
+    <main class="main welcome" id="main">
+      <div class="welcome-head" id="welcome-head">
+        <h1>さ、始めましょう</h1>
+      </div>
+      <div class="messages" id="messages" hidden></div>
+      <div class="composer-area">
+        <form class="composer" id="composer">
+          <div class="composer-input-row">
+            <button type="button" class="attach-button" id="attach-button" title="添付">+<span class="attach-dot"></span></button>
+            <textarea id="message-input" rows="1" placeholder="Buddyに仕事を任せる..."></textarea>
+          </div>
+          <div class="composer-tools">
+            <div class="dropdown">
+              <button type="button" class="tool-button" id="model-button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span id="model-label">Bunsetsu</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+              </button>
+              <div class="dropdown-menu" id="model-menu" hidden></div>
+            </div>
+            <div class="dropdown">
+              <button type="button" class="tool-button" id="creativity-button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span id="creativity-label">Mid</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+              </button>
+              <div class="dropdown-menu" id="creativity-menu" hidden></div>
+            </div>
+            <button type="submit" class="send-button" id="send-button" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
+        </form>
+        <div class="chips" id="chips">
+          <button class="chip">この文章を自然な日本語に整えて</button>
+          <button class="chip">今日の東京の天気を教えて</button>
+          <button class="chip">このCSVの売上傾向を分析して</button>
+          <button class="chip">これを自然な英語に翻訳して</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal">
+      <h2>設定</h2>
+      <label>APIキー
+        <input type="password" id="settings-api-key" placeholder="Mistral APIキーまたは各プロバイダのAPIキー">
+      </label>
+      <label>ベースURL
+        <input type="text" id="settings-base-url" placeholder="https://api.mistral.ai/v1">
+      </label>
+      <label>デフォルトモデル
+        <input type="text" id="settings-model" placeholder="mistral-small-latest">
+      </label>
+      <label>追加モデル（カンマ区切り）
+        <input type="text" id="settings-extra-models" placeholder="例: mistral-large-latest, my-org/custom-model">
+      </label>
+      <p class="modal-note">APIキーはこのブラウザのlocalStorageにのみ保存され、サーバーには保存されません。<br>
+      Mistral API（あなたの利用枠）の場合はベースURLをデフォルトのままにしてください。NVIDIA NIMなどOpenAI互換APIを利用する場合は、ベースURLに各サービスのエンドポイント（例: https://integrate.api.nvidia.com/v1）を設定してください。</p>
+      <div class="modal-actions">
+        <button type="button" class="button secondary" id="settings-cancel">キャンセル</button>
+        <button type="button" class="button primary" id="settings-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="plan-modal" hidden>
+    <div class="modal">
+      <h2>プラン管理</h2>
+      <p>現在の利用形態: <strong>BYOK（Bring Your Own Key）</strong></p>
+      <p id="plan-summary"></p>
+      <p class="modal-note">あなたのAPIキーと利用枠で、各プロバイダに直接リクエストします。利用量はプロバイダ側のクォータに従います。</p>
+      <div class="modal-actions">
+        <button type="button" class="button primary" id="plan-close">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
